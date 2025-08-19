@@ -1,0 +1,396 @@
+{% extends "base.html" %}
+
+{% block title %}회원가입 - POLARIS AI{% endblock %}
+
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<div class="container-fluid h-100">
+    <div class="row h-100">
+        <!-- Left Side - Registration Form -->
+        <div class="col-lg-7 d-flex align-items-center">
+            <div class="auth-form-container w-100">
+                <div class="auth-form-content">
+                    <div class="text-center mb-5">
+                        <div class="d-lg-none mb-4">
+                            <i class="fas fa-star fa-2x text-primary"></i>
+                            <h2 class="text-primary fw-bold mt-2">POLARIS AI</h2>
+                        </div>
+                        <h3 class="fw-bold mb-2">POLARIS AI와 함께 시작하세요!</h3>
+                        <p class="text-muted">무료 계정을 만들어 최첨단 AI 학습 도우미를 사용해보세요</p>
+                    </div>
+                    
+                    <form id="registerForm" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="username" class="form-label fw-semibold">
+                                    <i class="fas fa-user me-2"></i>사용자명 <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="username" name="username" 
+                                       placeholder="영문/숫자 4-20자" required pattern="[a-zA-Z0-9]{4,20}">
+                                <div class="form-text">영문자와 숫자만 사용 가능합니다.</div>
+                                <div class="invalid-feedback">사용자명을 올바르게 입력해주세요.</div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label for="email" class="form-label fw-semibold">
+                                    <i class="fas fa-envelope me-2"></i>이메일 <span class="text-danger">*</span>
+                                </label>
+                                <input type="email" class="form-control" id="email" name="email" 
+                                       placeholder="example@email.com" required>
+                                <div class="form-text">로그인 정보 복구에 사용됩니다.</div>
+                                <div class="invalid-feedback">올바른 이메일을 입력해주세요.</div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label for="password" class="form-label fw-semibold">
+                                    <i class="fas fa-lock me-2"></i>비밀번호 <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="password" name="password" 
+                                           placeholder="8자 이상" required minlength="8">
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                        <i class="fas fa-eye" id="passwordIcon"></i>
+                                    </button>
+                                </div>
+                                <div class="password-strength">
+                                    <div class="strength-meter">
+                                        <div class="strength-bar" id="strengthBar"></div>
+                                    </div>
+                                    <small class="strength-text" id="strengthText">비밀번호 강도</small>
+                                </div>
+                                <div class="invalid-feedback">8자 이상의 비밀번호를 입력해주세요.</div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label for="confirmPassword" class="form-label fw-semibold">
+                                    <i class="fas fa-lock me-2"></i>비밀번호 확인 <span class="text-danger">*</span>
+                                </label>
+                                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" 
+                                       placeholder="비밀번호 재입력" required>
+                                <div class="invalid-feedback">비밀번호가 일치하지 않습니다.</div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <label for="fullName" class="form-label fw-semibold">
+                                    <i class="fas fa-id-card me-2"></i>전체 이름 <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="fullName" name="full_name" 
+                                       placeholder="실명을 입력하세요" required>
+                                <div class="invalid-feedback">전체 이름을 입력해주세요.</div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label for="school" class="form-label fw-semibold">
+                                    <i class="fas fa-school me-2"></i>학교명
+                                </label>
+                                <input type="text" class="form-control" id="school" name="school" 
+                                       placeholder="예: 서울대학교">
+                                <div class="form-text">선택사항입니다.</div>
+                            </div>
+                            
+                            <div class="col-md-3">
+                                <label for="grade" class="form-label fw-semibold">
+                                    <i class="fas fa-graduation-cap me-2"></i>학년/학위
+                                </label>
+                                <select class="form-select" id="grade" name="grade">
+                                    <option value="">선택</option>
+                                    <option value="중1">중학교 1학년</option>
+                                    <option value="중2">중학교 2학년</option>
+                                    <option value="중3">중학교 3학년</option>
+                                    <option value="고1">고등학교 1학년</option>
+                                    <option value="고2">고등학교 2학년</option>
+                                    <option value="고3">고등학교 3학년</option>
+                                    <option value="대1">대학교 1학년</option>
+                                    <option value="대2">대학교 2학년</option>
+                                    <option value="대3">대학교 3학년</option>
+                                    <option value="대4">대학교 4학년</option>
+                                    <option value="석사">석사과정</option>
+                                    <option value="박사">박사과정</option>
+                                    <option value="기타">기타</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-3">
+                                <label for="studentId" class="form-label fw-semibold">
+                                    <i class="fas fa-id-badge me-2"></i>학번
+                                </label>
+                                <input type="text" class="form-control" id="studentId" name="student_id" 
+                                       placeholder="학번">
+                            </div>
+                        </div>
+                        
+                        <div class="my-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                <label class="form-check-label" for="agreeTerms">
+                                    <a href="#" class="text-primary text-decoration-none" data-bs-toggle="modal" data-bs-target="#termsModal">
+                                        이용약관
+                                    </a> 및 
+                                    <a href="#" class="text-primary text-decoration-none" data-bs-toggle="modal" data-bs-target="#privacyModal">
+                                        개인정보처리방침
+                                    </a>에 동의합니다. <span class="text-danger">*</span>
+                                </label>
+                                <div class="invalid-feedback">약관에 동의해주세요.</div>
+                            </div>
+                            
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="agreeMarketing">
+                                <label class="form-check-label" for="agreeMarketing">
+                                    마케팅 정보 수신에 동의합니다. (선택)
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid mb-4">
+                            <button type="submit" class="btn btn-primary btn-lg" id="registerBtn">
+                                <span class="btn-text">
+                                    <i class="fas fa-user-plus me-2"></i>회원가입
+                                </span>
+                                <span class="btn-loading d-none">
+                                    <span class="spinner-border spinner-border-sm me-2"></span>계정 생성 중...
+                                </span>
+                            </button>
+                        </div>
+                        
+                        <div class="text-center">
+                            <p class="mb-0">
+                                이미 계정이 있으신가요? 
+                                <a href="{{ url_for('login') }}" class="text-primary text-decoration-none fw-semibold">
+                                    로그인하기
+                                </a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Side - Features -->
+        <div class="col-lg-5 d-none d-lg-flex auth-brand-side register-side">
+            <div class="auth-brand-content text-center">
+                <div class="brand-logo mb-4">
+                    <i class="fas fa-star fa-3x text-white mb-3"></i>
+                    <h2 class="text-white fw-bold">환영합니다!</h2>
+                    <p class="text-white-50">POLARIS AI와 함께 학습의 새로운 경험을 시작하세요</p>
+                </div>
+                
+                <div class="register-features">
+                    <div class="feature-card mb-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h5 class="text-white mb-2">최첨단 AI 모델</h5>
+                        <p class="text-white-50 small">GPT-4o, Claude, Grok 등 최고의 AI 모델들을 무료로 사용하세요</p>
+                    </div>
+                    
+                    <div class="feature-card mb-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h5 class="text-white mb-2">학습 최적화</h5>
+                        <p class="text-white-50 small">한국 교육과정에 맞춰 설계된 AI 학습 도우미</p>
+                    </div>
+                    
+                    <div class="feature-card mb-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-check"></i>
+                        </div>
+                        <h5 class="text-white mb-2">안전하고 신뢰할 수 있는</h5>
+                        <p class="text-white-50 small">표절 검사와 신뢰도 평가로 학술 무결성을 보장합니다</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Terms Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">이용약관</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6>제1조 (목적)</h6>
+                <p>본 약관은 POLARIS AI 서비스의 이용에 관한 조건과 절차를 규정함을 목적으로 합니다.</p>
+                
+                <h6>제2조 (서비스의 제공)</h6>
+                <p>POLARIS AI는 다음과 같은 서비스를 제공합니다:</p>
+                <ul>
+                    <li>AI 기반 학습 지원 서비스</li>
+                    <li>과제 및 보고서 작성 도움</li>
+                    <li>웹 검색 및 자료 수집 도구</li>
+                    <li>표절 검사 및 신뢰도 평가</li>
+                </ul>
+                
+                <h6>제3조 (이용자의 의무)</h6>
+                <p>이용자는 다음 사항을 준수해야 합니다:</p>
+                <ul>
+                    <li>정확한 정보 제공</li>
+                    <li>서비스의 부정 사용 금지</li>
+                    <li>다른 이용자의 권리 존중</li>
+                    <li>저작권 및 지적재산권 보호</li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Privacy Modal -->
+<div class="modal fade" id="privacyModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">개인정보처리방침</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6>1. 개인정보의 수집·이용 목적</h6>
+                <p>POLARIS AI는 다음 목적을 위해 개인정보를 수집·이용합니다:</p>
+                <ul>
+                    <li>서비스 제공 및 계정 관리</li>
+                    <li>이용자 맞춤형 서비스 제공</li>
+                    <li>서비스 개선 및 신규 서비스 개발</li>
+                    <li>부정 이용 방지 및 보안 강화</li>
+                </ul>
+                
+                <h6>2. 수집하는 개인정보 항목</h6>
+                <ul>
+                    <li>필수항목: 사용자명, 이메일, 비밀번호, 전체이름</li>
+                    <li>선택항목: 학교명, 학년, 학번</li>
+                    <li>자동수집: IP주소, 접속로그, 이용기록</li>
+                </ul>
+                
+                <h6>3. 개인정보의 보유·이용기간</h6>
+                <p>이용자의 개인정보는 원칙적으로 회원 탈퇴 시까지 보유됩니다.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const registerForm = document.getElementById('registerForm');
+    const registerBtn = document.getElementById('registerBtn');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordIcon = document.getElementById('passwordIcon');
+    const strengthBar = document.getElementById('strengthBar');
+    const strengthText = document.getElementById('strengthText');
+    
+    // Password toggle
+    togglePassword.addEventListener('click', function() {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        confirmPasswordInput.setAttribute('type', type);
+        passwordIcon.classList.toggle('fa-eye');
+        passwordIcon.classList.toggle('fa-eye-slash');
+    });
+    
+    // Password strength checker
+    passwordInput.addEventListener('input', function() {
+        const password = this.value;
+        const strength = calculatePasswordStrength(password);
+        
+        strengthBar.style.width = strength.percentage + '%';
+        strengthBar.className = 'strength-bar ' + strength.class;
+        strengthText.textContent = strength.text;
+        strengthText.className = 'strength-text ' + strength.class;
+    });
+    
+    // Password confirmation
+    confirmPasswordInput.addEventListener('input', function() {
+        if (this.value !== passwordInput.value) {
+            this.setCustomValidity('비밀번호가 일치하지 않습니다');
+        } else {
+            this.setCustomValidity('');
+        }
+    });
+    
+    passwordInput.addEventListener('input', function() {
+        if (confirmPasswordInput.value) {
+            confirmPasswordInput.dispatchEvent(new Event('input'));
+        }
+    });
+    
+    // Form submission
+    registerForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        if (!registerForm.checkValidity()) {
+            e.stopPropagation();
+            registerForm.classList.add('was-validated');
+            return;
+        }
+        
+        const formData = new FormData(registerForm);
+        const data = Object.fromEntries(formData);
+        
+        // Show loading state
+        registerBtn.disabled = true;
+        registerBtn.querySelector('.btn-text').classList.add('d-none');
+        registerBtn.querySelector('.btn-loading').classList.remove('d-none');
+        
+        try {
+            const response = await fetch('{{ url_for("register") }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                showLoadingOverlay('회원가입 성공! 로그인 페이지로 이동합니다...');
+                setTimeout(() => {
+                    window.location.href = result.redirect;
+                }, 1500);
+            } else {
+                alert(result.message);
+            }
+        } catch (error) {
+            console.error('Registration error:', error);
+            alert('회원가입 중 오류가 발생했습니다. 다시 시도해주세요.');
+        } finally {
+            // Reset button state
+            registerBtn.disabled = false;
+            registerBtn.querySelector('.btn-text').classList.remove('d-none');
+            registerBtn.querySelector('.btn-loading').classList.add('d-none');
+        }
+    });
+    
+    function calculatePasswordStrength(password) {
+        let score = 0;
+        
+        if (password.length >= 8) score += 25;
+        if (password.length >= 12) score += 25;
+        if (/[a-z]/.test(password)) score += 12.5;
+        if (/[A-Z]/.test(password)) score += 12.5;
+        if (/[0-9]/.test(password)) score += 12.5;
+        if (/[^A-Za-z0-9]/.test(password)) score += 12.5;
+        
+        if (score < 30) {
+            return { percentage: score, class: 'weak', text: '약함' };
+        } else if (score < 60) {
+            return { percentage: score, class: 'fair', text: '보통' };
+        } else if (score < 90) {
+            return { percentage: score, class: 'good', text: '강함' };
+        } else {
+            return { percentage: score, class: 'strong', text: '매우 강함' };
+        }
+    }
+});
+</script>
+{% endblock %}

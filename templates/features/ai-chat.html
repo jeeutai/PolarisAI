@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}AI 채팅 - POLARIS AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-5">
+                <i class="fas fa-robot text-primary me-2"></i>
+                AI 채팅
+            </h1>
+
+            <!-- 기능 개요 -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="h4 mb-3">AI 채팅이란?</h2>
+                    <p>POLARIS AI의 AI 채팅은 학생들의 학습을 돕기 위해 설계된 고급 인공지능 시스템입니다. 다음과 같은 특징을 가지고 있습니다:</p>
+                    
+                    <ul>
+                        <li>자연스러운 대화형 학습 지원</li>
+                        <li>개인화된 학습 방향 제시</li>
+                        <li>실시간 질의응답</li>
+                        <li>다양한 학습 자료 제공</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 주요 기능 -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="h4 mb-3">주요 기능</h2>
+                    
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="feature-item">
+                                <i class="fas fa-question-circle text-primary mb-2"></i>
+                                <h3 class="h5">질의응답</h3>
+                                <p>학습 관련 질문에 대해 상세하고 명확한 답변을 제공합니다.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-item">
+                                <i class="fas fa-book text-primary mb-2"></i>
+                                <h3 class="h5">개념 설명</h3>
+                                <p>어려운 개념을 쉽게 이해할 수 있도록 설명합니다.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-item">
+                                <i class="fas fa-tasks text-primary mb-2"></i>
+                                <h3 class="h5">문제 해결</h3>
+                                <p>단계별로 문제 해결 과정을 안내합니다.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-item">
+                                <i class="fas fa-chart-line text-primary mb-2"></i>
+                                <h3 class="h5">학습 계획</h3>
+                                <p>개인화된 학습 계획을 제안합니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 사용 방법 -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="h4 mb-3">사용 방법</h2>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h4 class="h5">1. 채팅 시작</h4>
+                                <p>"AI 채팅 시작하기" 버튼을 클릭하여 새로운 채팅 세션을 시작합니다.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h4 class="h5">2. 주제 선택</h4>
+                                <p>학습하고자 하는 과목이나 주제를 선택합니다.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h4 class="h5">3. 질문하기</h4>
+                                <p>궁금한 내용을 자연스럽게 질문합니다.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h4 class="h5">4. 대화 관리</h4>
+                                <p>중요한 대화는 북마크하고, 필요한 내용을 저장합니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 활용 팁 -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="h4 mb-3">활용 팁</h2>
+                    
+                    <div class="tips">
+                        <div class="tip-item">
+                            <h4 class="h5"><i class="fas fa-lightbulb text-warning me-2"></i>구체적인 질문하기</h4>
+                            <p>명확하고 구체적인 질문을 하면 더 정확한 답변을 받을 수 있습니다.</p>
+                        </div>
+                        
+                        <div class="tip-item">
+                            <h4 class="h5"><i class="fas fa-lightbulb text-warning me-2"></i>대화 맥락 유지하기</h4>
+                            <p>하나의 주제에 대해 연속적으로 질문하면 더 깊이 있는 학습이 가능합니다.</p>
+                        </div>
+                        
+                        <div class="tip-item">
+                            <h4 class="h5"><i class="fas fa-lightbulb text-warning me-2"></i>복습하기</h4>
+                            <p>이전 대화 내용을 정기적으로 검토하여 학습 효과를 높이세요.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 시작하기 버튼 -->
+            <div class="text-center">
+                <a href="{{ url_for('chat.index') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-comments me-2"></i>AI 채팅 시작하기
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.feature-item {
+    text-align: center;
+    padding: 1rem;
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+    height: 100%;
+}
+
+.feature-item i {
+    font-size: 2rem;
+    display: block;
+}
+
+.timeline {
+    position: relative;
+    padding: 1rem 0;
+}
+
+.timeline-item {
+    padding: 1rem 0;
+    border-left: 2px solid #007bff;
+    margin-left: 1rem;
+    position: relative;
+}
+
+.timeline-item:before {
+    content: '';
+    position: absolute;
+    left: -0.5rem;
+    top: 1.5rem;
+    width: 1rem;
+    height: 1rem;
+    background: #007bff;
+    border-radius: 50%;
+}
+
+.timeline-content {
+    padding-left: 1rem;
+}
+
+.tip-item {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 0.5rem;
+}
+</style>
+{% endblock %}

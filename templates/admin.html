@@ -1,0 +1,458 @@
+{% extends "base.html" %}
+
+{% block title %}관리자 대시보드 - POLARIS AI{% endblock %}
+
+{% block body_class %}admin-page{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+        
+
+        <!-- Main Content -->
+        <div class="col-lg-9 col-md-8">
+            <!-- Tabs Navigation -->
+            <div class="nav nav-tabs" role="tablist">
+                <button class="nav-link active" id="dashboard-tab" data-tab="dashboard" type="button" role="tab">
+                    <i class="fas fa-tachometer-alt me-2"></i>대시보드
+                </button>
+                <button class="nav-link" id="users-tab" data-tab="users" type="button" role="tab">
+                    <i class="fas fa-users me-2"></i>사용자 관리
+                </button>
+                <button class="nav-link" id="chats-tab" data-tab="chats" type="button" role="tab">
+                    <i class="fas fa-comments me-2"></i>채팅 관리
+                </button>
+                <button class="nav-link" id="analytics-tab" data-tab="analytics" type="button" role="tab">
+                    <i class="fas fa-chart-bar me-2"></i>분석
+                </button>
+                <button class="nav-link" id="activities-tab" data-tab="activities" type="button" role="tab">
+                    <i class="fas fa-history me-2"></i>활동 로그
+                </button>
+                <button class="nav-link" id="system-tab" data-tab="system" type="button" role="tab">
+                    <i class="fas fa-cog me-2"></i>시스템 정보
+                </button>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="mb-0">
+                            <i class="fas fa-chart-line text-primary me-2"></i>관리자 대시보드
+                        </h2>
+                        <p class="text-muted">POLARIS AI 시스템 현황을 한눈에 확인하세요</p>
+                    </div>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card bg-primary text-white">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-grow-1">
+                                        <h4 class="mb-0">{{ total_users }}</h4>
+                                        <p class="mb-0">전체 사용자</p>
+                                    </div>
+                                    <div class="fs-1 opacity-75">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card bg-success text-white">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-grow-1">
+                                        <h4 class="mb-0">{{ active_users }}</h4>
+                                        <p class="mb-0">활성 사용자</p>
+                                    </div>
+                                    <div class="fs-1 opacity-75">
+                                        <i class="fas fa-user-check"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card bg-info text-white">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-grow-1">
+                                        <h4 class="mb-0">{{ total_sessions }}</h4>
+                                        <p class="mb-0">채팅 세션</p>
+                                    </div>
+                                    <div class="fs-1 opacity-75">
+                                        <i class="fas fa-comments"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card bg-warning text-white">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-grow-1">
+                                        <h4 class="mb-0">{{ total_messages }}</h4>
+                                        <p class="mb-0">총 메시지</p>
+                                    </div>
+                                    <div class="fs-1 opacity-75">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-clock me-2"></i>최근 활동
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>시간</th>
+                                        <th>사용자</th>
+                                        <th>활동</th>
+                                        <th>IP 주소</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for activity in recent_activities[:10] %}
+                                    <tr>
+                                        <td>{{ activity.created_at.strftime('%m/%d %H:%M') }}</td>
+                                        <td>
+                                            {% if activity.user %}
+                                                <span class="badge bg-primary">{{ activity.user.username }}</span>
+                                            {% else %}
+                                                <span class="text-muted">알 수 없음</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ activity.action }}</td>
+                                        <td><code>{{ activity.ip_address or 'N/A' }}</code></td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div id="users" class="tab-content">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="mb-0">
+                            <i class="fas fa-users text-primary me-2"></i>사용자 관리
+                        </h2>
+                        <p class="text-muted">등록된 사용자들을 관리하고 모니터링하세요</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <h5 class="mb-0">사용자 목록</h5>
+                            <button class="btn btn-primary btn-sm" id="refreshUsersBtn">
+                                <i class="fas fa-sync-alt me-1"></i>새로고침
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="usersTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>사용자명</th>
+                                        <th>이메일</th>
+                                        <th>전체이름</th>
+                                        <th>학교</th>
+                                        <th>가입일</th>
+                                        <th>상태</th>
+                                        <th>작업</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                    <tr>
+                                        <td colspan="8" class="text-center">
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Management Tab -->
+            <div class="tab-content" id="chats">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="mb-0">
+                            <i class="fas fa-comments text-primary me-2"></i>채팅 관리
+                        </h2>
+                        <p class="text-muted">모든 사용자의 채팅 세션 및 메시지 관리</p>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input type="text" class="form-control" id="chatSessionFilter" 
+                                   placeholder="사용자명으로 검색..." 
+                                   onkeyup="if(event.key==='Enter') adminManager.loadAllChatSessions(1, this.value)">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <button class="btn btn-primary" onclick="adminManager.loadAllChatSessions()">
+                            <i class="fas fa-refresh me-2"></i>새로고침
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">전체 채팅 세션</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>제목</th>
+                                        <th>사용자</th>
+                                        <th>생성일</th>
+                                        <th>최근 활동</th>
+                                        <th>마지막 메시지</th>
+                                        <th>작업</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="allChatSessionsTableBody">
+                                    <!-- Chat sessions will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="chatSessionsPagination" class="mt-3">
+                            <!-- Pagination will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div class="tab-content" id="analytics">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="mb-0">
+                            <i class="fas fa-chart-bar text-primary me-2"></i>시스템 분석
+                        </h2>
+                        <p class="text-muted">사용 패턴 및 성능 지표</p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">일별 사용자 활동</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="dailyActivityChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">AI 모델 사용 비율</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="modelUsageChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">주요 통계</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-3">
+                                        <div class="text-center">
+                                            <h4 class="text-primary">{{ "%.1f"|format((total_messages / total_users) if total_users > 0 else 0) }}</h4>
+                                            <p class="text-muted mb-0">사용자당 평균 메시지</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="text-center">
+                                            <h4 class="text-success">{{ "%.1f"|format((total_sessions / total_users) if total_users > 0 else 0) }}</h4>
+                                            <p class="text-muted mb-0">사용자당 평균 세션</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="text-center">
+                                            <h4 class="text-info">{{ "%.1f"|format((active_users / total_users * 100) if total_users > 0 else 0) }}%</h4>
+                                            <p class="text-muted mb-0">활성 사용자 비율</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="text-center">
+                                            <h4 class="text-warning">{{ "%.1f"|format((total_messages / total_sessions) if total_sessions > 0 else 0) }}</h4>
+                                            <p class="text-muted mb-0">세션당 평균 메시지</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Tab -->
+            <div id="system" class="tab-content">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="mb-0">
+                            <i class="fas fa-server text-primary me-2"></i>시스템 정보
+                        </h2>
+                        <p class="text-muted">서버 상태와 시스템 설정을 확인하세요</p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">서버 정보</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>서버 시간:</strong></td>
+                                        <td id="serverTime"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>가동 시간:</strong></td>
+                                        <td>시스템 시작 후 연속 가동</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Python 버전:</strong></td>
+                                        <td>3.9+</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Flask 버전:</strong></td>
+                                        <td>2.3+</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>데이터베이스:</strong></td>
+                                        <td>PostgreSQL</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">AI 모델 상태</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="model-status">
+                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <span>GPT-4o</span>
+                                        <span class="badge bg-success">활성</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <span>Claude 3 Sonnet</span>
+                                        <span class="badge bg-success">활성</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <span>Grok-3</span>
+                                        <span class="badge bg-success">활성</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <span>Puter.js</span>
+                                        <span class="badge bg-success">연결됨</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Tab -->
+            <div id="export" class="tab-content">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="mb-0">
+                            <i class="fas fa-download text-primary me-2"></i>데이터 내보내기
+                        </h2>
+                        <p class="text-muted">시스템 데이터를 Excel 파일로 내보내기</p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">전체 데이터 내보내기</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>모든 사용자, 채팅, 활동 로그 데이터를 포함한 완전한 백업을 생성합니다.</p>
+                                <button class="btn btn-primary" id="exportAllBtn">
+                                    <i class="fas fa-download me-2"></i>전체 데이터 내보내기
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">사용량 보고서</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>시스템 사용 통계와 분석 데이터를 포함한 보고서를 생성합니다.</p>
+                                <button class="btn btn-info" id="exportReportBtn">
+                                    <i class="fas fa-chart-bar me-2"></i>사용량 보고서 생성
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

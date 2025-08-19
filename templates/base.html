@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}POLARIS AI - 한국 학생 맞춤형 AI 어시스턴트{% endblock %}</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Noto Sans Korean -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Puter.js -->
+    <script src="https://js.puter.com/v2/"></script>
+    <!-- Custom CSS -->
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    
+    <meta name="description" content="POLARIS AI - 한국 학생들을 위한 AI 기반 학습 도우미. 과제 작성, 연구, 보고서 생성 등 학술 활동을 지원합니다.">
+    <meta name="keywords" content="AI, 인공지능, 학습도우미, 과제도움, 한국학생, POLARIS">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="POLARIS AI - 한국 학생 맞춤형 AI 어시스턴트">
+    <meta property="og:description" content="학교 과제와 연구를 위한 최고의 AI 도구">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.url }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{{ url_for('index') }}">
+                <i class="fas fa-star me-2"></i>
+                <span class="fw-bold">POLARIS AI</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    {% if current_user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('chat') }}">
+                            <i class="fas fa-comments me-1"></i>AI 채팅
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('tools') }}">
+                            <i class="fas fa-tools me-1"></i>학술 도구
+                        </a>
+                    </li>
+                    {% if current_user.is_admin %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin') }}">
+                            <i class="fas fa-cog me-1"></i>관리자
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% endif %}
+                </ul>
+                
+                <ul class="navbar-nav">
+                    {% if current_user.is_authenticated %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i>{{ current_user.full_name }}
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><h6 class="dropdown-header">{{ current_user.username }}</h6></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#profileModal">
+                                <i class="fas fa-user me-2"></i>프로필
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#settingsModal">
+                                <i class="fas fa-cog me-2"></i>설정
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('logout') }}">
+                                <i class="fas fa-sign-out-alt me-2"></i>로그아웃
+                            </a></li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('login') }}">
+                            <i class="fas fa-sign-in-alt me-1"></i>로그인
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('register') }}">
+                            <i class="fas fa-user-plus me-1"></i>회원가입
+                        </a>
+                    </li>
+                    {% endif %}
+                    
+                    <!-- Theme Toggle -->
+                    <li class="nav-item">
+                        <button class="btn btn-outline-light btn-sm ms-2" id="themeToggle" title="다크/라이트 모드">
+                            <i class="fas fa-moon" id="themeIcon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container mt-3">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-auto">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="mb-3">
+                        <i class="fas fa-star me-2"></i>POLARIS AI
+                    </h5>
+                    <p class="mb-2">한국 학생들을 위한 최첨단 AI 학습 도우미</p>
+                    <p class="small text-white">© 2025 POLARIS AI. All rights reserved.<br>
+                    코딩부(조성우, 정찬희, 장주원, 강서준)</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="row">
+                        <div class="col-6">
+                            <h6>주요 기능</h6>
+                            <ul class="list-unstyled small">
+                                <li><a href="#" class="text-light text-decoration-none">AI 채팅</a></li>
+                                <li><a href="#" class="text-light text-decoration-none">과제 도움</a></li>
+                                <li><a href="#" class="text-light text-decoration-none">보고서 생성</a></li>
+                                <li><a href="#" class="text-light text-decoration-none">웹 검색</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <h6>지원</h6>
+                            <ul class="list-unstyled small">
+                                <li><a href="#" class="text-light text-decoration-none">도움말</a></li>
+                                <li><a href="mailto:liebesw225@gmail.com" class="text-light text-decoration-none">문의사항</a></li>
+                                <li><a href="{{ url_for('terms') }}" class="text-light text-decoration-none">이용약관</a></li>
+                                <li><a href="#" class="text-light text-decoration-none">개인정보처리방침</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 small">
+                        <i class="fas fa-shield-alt me-1"></i>
+                        안전하고 신뢰할 수 있는 AI 서비스
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0 small">
+                        Powered by <strong>Puter.js</strong> & <strong>Free AI Models</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Profile Modal -->
+    {% if current_user.is_authenticated %}
+    <div class="modal fade" id="profileModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-user-circle me-2"></i>프로필 정보
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">사용자명</label>
+                            <p class="form-control-plaintext">{{ current_user.username }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">이메일</label>
+                            <p class="form-control-plaintext">{{ current_user.email }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">전체 이름</label>
+                            <p class="form-control-plaintext">{{ current_user.full_name }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">학교</label>
+                            <p class="form-control-plaintext">{{ current_user.school or '정보 없음' }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">학년</label>
+                            <p class="form-control-plaintext">{{ current_user.grade or '정보 없음' }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">가입일</label>
+                            <p class="form-control-plaintext">{{ current_user.created_at.strftime('%Y년 %m월 %d일') }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal fade" id="settingsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-cog me-2"></i>설정
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">테마 설정</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="theme" id="lightTheme" autocomplete="off" checked>
+                            <label class="btn btn-outline-primary" for="lightTheme">
+                                <i class="fas fa-sun me-1"></i>라이트
+                            </label>
+                            
+                            <input type="radio" class="btn-check" name="theme" id="darkTheme" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="darkTheme">
+                                <i class="fas fa-moon me-1"></i>다크
+                            </label>
+                            
+                            <input type="radio" class="btn-check" name="theme" id="autoTheme" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="autoTheme">
+                                <i class="fas fa-adjust me-1"></i>자동
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">AI 모델 설정</label>
+                        <select class="form-select" id="defaultModel">
+                            <option value="gpt-4o">GPT-4o (기본)</option>
+                            <option value="claude-3-sonnet">Claude 3 Sonnet</option>
+                            <option value="grok-3">Grok-3</option>
+                            <option value="gpt-4.1">GPT-4.1</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">알림 설정</label>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="notifications" checked>
+                            <label class="form-check-label" for="notifications">
+                                응답 완료 알림
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+                    <button type="button" class="btn btn-primary" id="saveSettings">저장</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner-border text-primary mb-3" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <h5 class="mb-2">AI가 응답을 생성하고 있습니다...</h5>
+            <p class="text-muted mb-0" id="loadingText">잠시만 기다려 주세요</p>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Main JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}기능 소개 - POLARIS AI{% endblock %}
+
+{% block body_class %}features-page{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- AI 챗봇 섹션 -->
+    <section class="feature-section mb-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="display-6 mb-4">AI 챗봇</h2>
+                <p class="lead mb-4">강력한 AI 모델들과의 실시간 대화로 학습 효과를 극대화합니다.</p>
+                <div class="features-list">
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-brain text-primary me-2"></i>
+                        <strong>다중 AI 모델 지원:</strong>
+                        <p>ChatGPT-4o, Claude, Grok 등 최신 AI 모델들을 목적에 맞게 활용할 수 있습니다.</p>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-language text-primary me-2"></i>
+                        <strong>자연스러운 한국어 대화:</strong>
+                        <p>한국어에 최적화된 AI로 더욱 자연스러운 대화가 가능합니다.</p>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-history text-primary me-2"></i>
+                        <strong>대화 기록 관리:</strong>
+                        <p>모든 대화 내용이 안전하게 저장되어 언제든지 다시 확인할 수 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="{{ url_for('static', filename='images/ai-chat-demo.png') }}" class="img-fluid rounded shadow-lg" alt="AI 챗봇 데모">
+            </div>
+        </div>
+    </section>
+
+    <!-- 학술 자료 분석 섹션 -->
+    <section class="feature-section mb-5">
+        <div class="row align-items-center flex-row-reverse">
+            <div class="col-lg-6">
+                <h2 class="display-6 mb-4">학술 자료 분석</h2>
+                <p class="lead mb-4">AI가 학술 자료를 빠르고 정확하게 분석하여 핵심 내용을 추출합니다.</p>
+                <div class="features-list">
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-file-alt text-primary me-2"></i>
+                        <strong>다양한 문서 형식 지원:</strong>
+                        <p>PDF, Word, 웹페이지 등 다양한 형식의 문서를 분석할 수 있습니다.</p>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-search text-primary me-2"></i>
+                        <strong>키워드 추출:</strong>
+                        <p>문서의 핵심 키워드와 주요 개념을 자동으로 추출합니다.</p>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-chart-bar text-primary me-2"></i>
+                        <strong>통계 분석:</strong>
+                        <p>데이터를 시각화하여 직관적인 이해를 돕습니다.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="{{ url_for('static', filename='images/document-analysis.png') }}" class="img-fluid rounded shadow-lg" alt="문서 분석 데모">
+            </div>
+        </div>
+    </section>
+
+    <!-- 보고서 생성 섹션 -->
+    <section class="feature-section mb-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="display-6 mb-4">보고서 생성</h2>
+                <p class="lead mb-4">AI의 도움으로 전문적인 보고서를 쉽고 빠르게 작성합니다.</p>
+                <div class="features-list">
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-pen-fancy text-primary me-2"></i>
+                        <strong>템플릿 제공:</strong>
+                        <p>다양한 유형의 보고서 템플릿을 제공하여 쉽게 시작할 수 있습니다.</p>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-check-double text-primary me-2"></i>
+                        <strong>자동 교정:</strong>
+                        <p>맞춤법과 문법을 자동으로 검사하고 수정합니다.</p>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-quote-right text-primary me-2"></i>
+                        <strong>인용 관리:</strong>
+                        <p>참고 문헌을 자동으로 정리하고 인용 형식을 맞춥니다.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="{{ url_for('static', filename='images/report-generation.png') }}" class="img-fluid rounded shadow-lg" alt="보고서 생성 데모">
+            </div>
+        </div>
+    </section>
+
+    <!-- 연구 지원 섹션 -->
+    <section class="feature-section mb-5">
+        <div class="row align-items-center flex-row-reverse">
+            <div class="col-lg-6">
+                <h2 class="display-6 mb-4">연구 지원</h2>
+                <p class="lead mb-4">학술 연구에 필요한 모든 도구를 제공합니다.</p>
+                <div class="features-list">
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-books text-primary me-2"></i>
+                        <strong>문헌 검색:</strong>
+                        <p>학술 데이터베이스를 검색하여 관련 논문을 찾아줍니다.</p>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-project-diagram text-primary me-2"></i>
+                        <strong>연구 방법론 제안:</strong>
+                        <p>연구 주제에 적합한 방법론을 추천합니다.</p>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-chart-line text-primary me-2"></i>
+                        <strong>데이터 분석:</strong>
+                        <p>통계 분석과 데이터 시각화를 지원합니다.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="{{ url_for('static', filename='images/research-support.png') }}" class="img-fluid rounded shadow-lg" alt="연구 지원 데모">
+            </div>
+        </div>
+    </section>
+
+    <!-- 표절 검사 섹션 -->
+    <section class="feature-section mb-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="display-6 mb-4">표절 검사</h2>
+                <p class="lead mb-4">작성한 내용의 독창성을 철저히 검증합니다.</p>
+                <div class="features-list">
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-shield-check text-primary me-2"></i>
+                        <strong>실시간 검사:</strong>
+                        <p>작성과 동시에 표절 여부를 확인합니다.</p>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-percentage text-primary me-2"></i>
+                        <strong>유사도 분석:</strong>
+                        <p>다른 문서와의 유사도를 백분율로 표시합니다.</p>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-file-search text-primary me-2"></i>
+                        <strong>출처 확인:</strong>
+                        <p>유사한 내용이 발견된 원본 문서를 찾아줍니다.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="{{ url_for('static', filename='images/plagiarism-check.png') }}" class="img-fluid rounded shadow-lg" alt="표절 검사 데모">
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block title %}로그인 - POLARIS AI{% endblock %}
+
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<div class="container-fluid h-100">
+    <div class="row h-100">
+        <!-- Left Side - Branding -->
+        <div class="col-lg-6 d-none d-lg-flex auth-brand-side">
+            <div class="auth-brand-content">
+                <div class="brand-logo mb-4">
+                    <i class="fas fa-star fa-3x text-white mb-3"></i>
+                    <h1 class="text-white fw-bold">POLARIS AI</h1>
+                    <p class="text-white-50 fs-5">한국 학생 맞춤형 AI 어시스턴트</p>
+                </div>
+                
+                <div class="brand-features">
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span class="text-white">ChatGPT-4o, Claude, Grok 무료 사용</span>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span class="text-white">API 키 없이 즉시 시작</span>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span class="text-white">학교 과제 완벽 지원</span>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-check-circle text-success me-3"></i>
+                        <span class="text-white">표절 검사 및 신뢰도 평가</span>
+                    </div>
+                </div>
+                
+                <div class="brand-stats mt-5">
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <h4 class="text-white fw-bold">1000+</h4>
+                            <small class="text-white-50">활성 사용자</small>
+                        </div>
+                        <div class="col-4">
+                            <h4 class="text-white fw-bold">50K+</h4>
+                            <small class="text-white-50">처리된 질문</small>
+                        </div>
+                        <div class="col-4">
+                            <h4 class="text-white fw-bold">98%</h4>
+                            <small class="text-white-50">만족도</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Side - Login Form -->
+        <div class="col-lg-6 d-flex align-items-center">
+            <div class="auth-form-container w-100">
+                <div class="auth-form-content">
+                    <div class="text-center mb-5">
+                        <div class="d-lg-none mb-4">
+                            <i class="fas fa-star fa-2x text-primary"></i>
+                            <h2 class="text-primary fw-bold mt-2">POLARIS AI</h2>
+                        </div>
+                        <h3 class="fw-bold mb-2">다시 오신 것을 환영합니다!</h3>
+                        <p class="text-muted">계정에 로그인하여 AI 학습 도우미를 사용하세요</p>
+                    </div>
+                    
+                    <form id="loginForm" novalidate>
+                        <div class="mb-4">
+                            <label for="username" class="form-label fw-semibold">
+                                <i class="fas fa-user me-2"></i>사용자명
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="username" name="username" 
+                                   placeholder="사용자명을 입력하세요" required>
+                            <div class="invalid-feedback">사용자명을 입력해주세요.</div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-semibold">
+                                <i class="fas fa-lock me-2"></i>비밀번호
+                            </label>
+                            <div class="input-group">
+                                <input type="password" class="form-control form-control-lg" id="password" name="password" 
+                                       placeholder="비밀번호를 입력하세요" required>
+                                <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                    <i class="fas fa-eye" id="passwordIcon"></i>
+                                </button>
+                            </div>
+                            <div class="invalid-feedback">비밀번호를 입력해주세요.</div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberMe" name="rememberMe">
+                                <label class="form-check-label" for="rememberMe">
+                                    로그인 상태 유지
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid mb-4">
+                            <button type="submit" class="btn btn-primary btn-lg" id="loginBtn">
+                                <span class="btn-text">
+                                    <i class="fas fa-sign-in-alt me-2"></i>로그인
+                                </span>
+                                <span class="btn-loading d-none">
+                                    <span class="spinner-border spinner-border-sm me-2"></span>로그인 중...
+                                </span>
+                            </button>
+                        </div>
+                        
+                        <div class="text-center">
+                            <p class="mb-0">
+                                계정이 없으신가요? 
+                                <a href="{{ url_for('register') }}" class="text-primary text-decoration-none fw-semibold">
+                                    회원가입하기
+                                </a>
+                            </p>
+                        </div>
+                    </form>
+           
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Error Modal -->
+<div class="modal fade" id="errorModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title text-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>로그인 실패
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p id="errorMessage" class="mb-0"></p>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">확인</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const loginForm = document.getElementById('loginForm');
+    const loginBtn = document.getElementById('loginBtn');
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    const passwordIcon = document.getElementById('passwordIcon');
+    
+    // Password toggle
+    togglePassword.addEventListener('click', function() {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        passwordIcon.classList.toggle('fa-eye');
+        passwordIcon.classList.toggle('fa-eye-slash');
+    });
+    
+    // Form submission
+    loginForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        if (!loginForm.checkValidity()) {
+            e.stopPropagation();
+            loginForm.classList.add('was-validated');
+            return;
+        }
+        
+        const formData = new FormData(loginForm);
+        const data = {
+            username: formData.get('username'),
+            password: formData.get('password')
+        };
+        
+        // Show loading state
+        loginBtn.disabled = true;
+        loginBtn.querySelector('.btn-text').classList.add('d-none');
+        loginBtn.querySelector('.btn-loading').classList.remove('d-none');
+        
+        try {
+            const response = await fetch('{{ url_for("login") }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                // Show success and redirect
+                showLoadingOverlay('로그인 성공! 페이지를 이동합니다...');
+                setTimeout(() => {
+                    window.location.href = result.redirect;
+                }, 1000);
+            } else {
+                // Show error modal
+                document.getElementById('errorMessage').textContent = result.message;
+                new bootstrap.Modal(document.getElementById('errorModal')).show();
+            }
+        } catch (error) {
+            console.error('Login error:', error);
+            document.getElementById('errorMessage').textContent = '로그인 중 오류가 발생했습니다. 다시 시도해주세요.';
+            new bootstrap.Modal(document.getElementById('errorModal')).show();
+        } finally {
+            // Reset button state
+            loginBtn.disabled = false;
+            loginBtn.querySelector('.btn-text').classList.remove('d-none');
+            loginBtn.querySelector('.btn-loading').classList.add('d-none');
+        }
+    });
+    
+    // Auto-fill demo account (for development)
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.shiftKey && e.key === 'D') {
+            document.getElementById('username').value = 'admin';
+            document.getElementById('password').value = 'admin123!';
+        }
+    });
+});
+</script>
+{% endblock %}

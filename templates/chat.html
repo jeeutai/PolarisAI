@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block title %}AI 채팅 - POLARIS AI{% endblock %}
+
+{% block body_class %}chat-page{% endblock %}
+
+{% block content %}
+<div class="chat-container">
+    <div class="chat-sidebar">
+        <div class="sidebar-header">
+            <div class="d-flex align-items-center justify-content-between">
+                <h5 class="mb-0">
+                    <i class="fas fa-comments me-2"></i>채팅 세션
+                </h5>
+                <button class="btn btn-primary btn-sm" id="newChatBtn">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="sidebar-content">
+            <div class="session-list" id="sessionList">
+                {% for session in sessions %}
+                <div class="session-item" data-session-id="{{ session.id }}">
+                    <div class="session-content">
+                        <div class="session-title">{{ session.title }}</div>
+                        <div class="session-time">{{ session.updated_at.strftime('%m/%d %H:%M') }}</div>
+                    </div>
+                    <div class="session-actions">
+                        <button class="btn-session-delete" data-session-id="{{ session.id }}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-details">
+                    <div class="user-name">{{ current_user.full_name }}</div>
+                    <div class="user-school">{{ current_user.school or '학교 정보 없음' }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="chat-main">
+        <div class="chat-header">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="chat-title">
+                    <h5 class="mb-0" id="chatTitle">POLARIS AI와 대화하기</h5>
+                    <small class="text-muted" id="chatSubtitle">한국 학생 맞춤형 AI 어시스턴트</small>
+                </div>
+                
+                <div class="chat-controls">
+                    <div class="model-selector">
+                        <select class="form-select form-select-sm" id="modelSelect">
+                            <option value="gpt-4o">GPT-4o</option>
+                            <option value="gpt-4.1">GPT-4.1</option>
+                            <option value="claude-3-sonnet">Claude 3 Sonnet</option>
+                            <option value="claude-sonnet-4">Claude Sonnet 4</option>
+                            <option value="grok-3">Grok-3</option>
+                            <option value="grok-vision">Grok Vision</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-outline-secondary btn-sm" id="clearChatBtn">
+                        <i class="fas fa-broom"></i>
+                    </button>
+                    
+                    <button class="btn btn-outline-secondary btn-sm" id="exportChatBtn">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="welcome-message">
+                <div class="welcome-content">
+                    <div class="ai-avatar">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="welcome-text">
+                        <h4>안녕하세요! POLARIS AI입니다 ⭐</h4>
+                        <p class="mb-3">한국 학생들을 위한 AI 학습 도우미입니다. 어떤 도움이 필요하신가요?</p>
+                        
+                        <div class="quick-actions">
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <button class="btn btn-outline-primary w-100 quick-btn" data-prompt="한국사 보고서 주제를 추천해주세요">
+                                        <i class="fas fa-book me-2"></i>보고서 주제 추천
+                                    </button>
+                                </div>
+                                <div class="col-md-6">
+                                    <button class="btn btn-outline-primary w-100 quick-btn" data-prompt="수학 문제를 풀어주세요">
+                                        <i class="fas fa-calculator me-2"></i>수학 문제 도움
+                                    </button>
+                                </div>
+                                <div class="col-md-6">
+                                    <button class="btn btn-outline-primary w-100 quick-btn" data-prompt="영어 작문을 도와주세요">
+                                        <i class="fas fa-language me-2"></i>영어 작문 도움
+                                    </button>
+                                </div>
+                                <div class="col-md-6">
+                                    <button class="btn btn-outline-primary w-100 quick-btn" data-prompt="과학 실험 설계를 도와주세요">
+                                        <i class="fas fa-flask me-2"></i>실험 설계 도움
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <form class="chat-input-form" id="chatForm">
+                <div class="input-group">
+                    <textarea class="form-control chat-input" id="messageInput" 
+                              placeholder="POLARIS AI에게 질문하세요... (Shift+Enter로 줄바꿈)" 
+                              rows="1"></textarea>
+                    <button class="btn btn-primary" type="submit" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </form>
+            
+            <div class="input-info">
+                <small class="text-muted">
+                    <i class="fas fa-info-circle me-1"></i>
+                    POLARIS AI는 표절 검사와 신뢰도 평가를 제공합니다. 
+                    <span class="model-info">현재 모델: <span id="currentModel">GPT-4o</span></span>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI Eye Animation -->
+<div class="ai-eye-container" id="aiEye">
+    <div class="ai-eye">
+        <div class="eye-pupil"></div>
+    </div>
+</div>
+
+<!-- Message Templates -->
+<template id="userMessageTemplate">
+    <div class="message user-message">
+        <div class="message-content">
+            <div class="message-text"></div>
+            <div class="message-time"></div>
+        </div>
+        <div class="message-avatar">
+            <i class="fas fa-user"></i>
+        </div>
+    </div>
+</template>
+
+<template id="aiMessageTemplate">
+    <div class="message ai-message">
+        <div class="message-avatar">
+            <i class="fas fa-star"></i>
+        </div>
+        <div class="message-content">
+            <div class="message-header">
+                <span class="model-badge"></span>
+                <span class="message-time"></span>
+            </div>
+            <div class="message-text"></div>
+            <div class="message-metrics">
+                <div class="metric">
+                    <span class="metric-label">신뢰도:</span>
+                    <span class="metric-value reliability"></span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">표절률:</span>
+                    <span class="metric-value plagiarism"></span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">처리시간:</span>
+                    <span class="metric-value processing-time"></span>
+                </div>
+            </div>
+            <div class="message-actions">
+                <button class="btn-action" title="복사">
+                    <i class="fas fa-copy"></i>
+                </button>
+                <button class="btn-action" title="좋아요">
+                    <i class="fas fa-thumbs-up"></i>
+                </button>
+                <button class="btn-action" title="싫어요">
+                    <i class="fas fa-thumbs-down"></i>
+                </button>
+                <button class="btn-action" title="보고서로 변환">
+                    <i class="fas fa-file-alt"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</template>
+
+<template id="typingTemplate">
+    <div class="message ai-message typing-message">
+        <div class="message-avatar">
+            <i class="fas fa-star"></i>
+        </div>
+        <div class="message-content">
+            <div class="typing-indicator">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <span class="typing-text">POLARIS AI가 응답을 생성하고 있습니다...</span>
+            </div>
+        </div>
+    </div>
+</template>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
